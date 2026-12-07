@@ -1,0 +1,27 @@
+# 评分权重与阈值（改完与 scripts/scan_host_iocs.sh 的默认值对齐）
+# 约定：同一类别只计一次最高分；总分上限 = 各类权重之和（150）
+weights:
+  install_dir: 15        # 安装目录
+  config_file: 20        # 配置/内核文件（凭据价值最高）
+  log_dir: 10            # 日志目录
+  process: 20            # 进程（comm / 路径 / 命令行）
+  elf_marker: 25         # ELF 含 SoftEther 特征
+  persistence: 20        # systemd / cron / rc.local / ld.so.preload
+  virtual_iface: 30      # vpn_* 虚拟接口（最强单点判据）
+  listen_port: 10        # 992/5555/1194/8443/34710 监听
+
+thresholds:
+  confirmed: 80          # >=80 → 确认，直接取证 + 处置
+  suspicious: 45         # >=45 → 高度可疑，先取证再决定
+  lead: 20               # >=20 → 线索，记录 + 加强监控
+
+whitelist_dims:
+  - ALLOW_BIN_SHA256     # 二进制 sha256（防同名不同文件）
+  - ALLOW_IFACE          # 已知虚拟接口名
+  - ALLOW_PEER           # 自家服务端公网 IP
+  - ALLOW_CERT_CN        # 自家证书 CN
+  - ALLOW_PATH           # 自家安装/配置路径前缀
+  - ALLOW_UNIT           # 自家 systemd 单元名前缀
+
+# 风险提示：后门若复用自家二进制与接口名，白名单会放行。
+# 因此只放 sha256 + 对端 IP + 精确路径，禁止「接口名像 vpn_ 就放行」。

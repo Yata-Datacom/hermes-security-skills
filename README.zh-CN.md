@@ -2,7 +2,7 @@
 
 # 安全运营技能包
 
-**两个可直接装载的 AI Agent 技能：IP 封禁编排与攻击意图分析、Linux 威胁狩猎（ICMP/DNS 隧道、C2 信标、DGA 域名）。**
+**三个可直接装载的 AI Agent 技能：IP 封禁编排与攻击意图分析、Linux 威胁狩猎（ICMP/DNS 隧道、C2 信标、DGA 域名）、SoftEther 类隧道 C2 排查取证与防御。**
 
 <sub>[**English**](README.md) · [**简体中文**](README.zh-CN.md)</sub>
 
@@ -12,12 +12,13 @@
 
 </div>
 
-两个技能，每个都是自包含的技能包（`SKILL.md` + `scripts/` + `knowledge/` + `references/`），AI Agent 可直接装载。均为生产环境使用过的版本，已做通用化与脱敏处理。
+三个技能，每个都是自包含的技能包（`SKILL.md` + `scripts/` + `knowledge/` + `references/`），AI Agent 可直接装载。均为生产环境使用过的版本，已做通用化与脱敏处理。
 
 | 技能 | 定位 | 核心能力 |
 |---|---|---|
 | [`ip-ban-enforcement`](./ip-ban-enforcement) | 攻击来源研判与封禁执行 | 六合一封禁引擎（全量同步 / 每日增量 / IPS 签名检测 / 数据分析 / 状态趋势 / 自动维护）；**威胁意图分析引擎**（4 维特征 → 5 类意图 + 置信度，双出口：封禁实时打标 + 每日攻击者画像）；ASN 动态发现与网段级拦截；住宅 ISP 误封豁免；GeoIP 缓存；老化验证 |
 | [`linux-threat-hunter`](./linux-threat-hunter) | Linux 高级威胁狩猎 | 不信厂商告警，只信原始包长与行为特征：ICMP 隧道 / DNS 隧道 / C2 信标（间隔变异系数）/ DGA 域名（四维评分）/ 异常外联；行为评分器；自动封堵（本机 + 转发双链，定时解封）；案例库自学习 |
+| [`softether-c2-detection`](./softether-c2-detection) | 隧道类 C2 排查与防御（SoftEther 完整案例） | 三层交叉定性 —— 主机侧（文件 / 进程 / ELF 特征串）→ 网络侧（`vpn_*` 接口、路由、出站策略）→ 协议侧（证书 CN vs SNI、ALPN）—— 配合 IOC 扫描给出评分结论；六维度误报基线，把自家合法 VPN 与后门分开；`vpn_client.config` 取证（端点 / Hub / 账号）；流量四维特征（上下行对称度、包长分布、心跳 IA-CV、握手层）带实测 A/B 校准；主机与网络 IOC 扫描、取证保全、处置手册与加固（出站白名单、auditd、新接口告警、DNS 黑洞） |
 
 ## 设计取向
 
@@ -33,7 +34,7 @@
 
 ```bash
 # 以 Hermes Agent 为例：放进技能目录
-cp -r ip-ban-enforcement linux-threat-hunter ~/.hermes/skills/
+cp -r ip-ban-enforcement linux-threat-hunter softether-c2-detection ~/.hermes/skills/
 ```
 
 或直接取 [Releases](../../releases) 里打包好的 zip。
@@ -56,6 +57,7 @@ cp -r ip-ban-enforcement linux-threat-hunter ~/.hermes/skills/
 - 抓包：`tcpdump`（必需）/ `tshark`（可选，字段更完整）
 - 封堵：`ipset`（可选）/ `iptables`
 - 归属查询：系统 `whois`、`ip-api.com`（批量 GeoIP）
+- 取证：`strings`（可选，缺失时退 `grep -a`）/ `sha256sum`
 
 ## 声明
 

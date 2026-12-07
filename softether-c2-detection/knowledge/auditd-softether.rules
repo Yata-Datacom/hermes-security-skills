@@ -1,0 +1,31 @@
+# SoftEther 类隧道客户端 auditd 规则
+# 部署: cp 本文件 /etc/audit/rules.d/90-softether.rules && augenrules --load && auditctl -l | grep softether
+
+## 1. 执行监控（二进制改名也能抓：看 execve 的 path 与 argv）
+-a always,exit -F arch=b64 -S execve -F path=/opt/softether-client/vpnclient -k softether_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/softether/vpnclient -k softether_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/softether/vpncmd -k softether_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/softether/vpnserver -k softether_exec
+
+## 2. 配置读写（凭据价值）
+-w /opt/softether-client/vpn_client.config -p rwa -k softether_config
+-w /usr/local/softether/vpn_client.config -p rwa -k softether_config
+-w /usr/local/softether/vpn_server.config -p rwa -k softether_config
+-w /usr/local/softether/hamcore.se2 -p rwa -k softether_config
+
+## 3. 原始/packet socket（SoftEther 建 L2 网卡、发原始以太网帧的必要条件）
+-a always,exit -F arch=b64 -S socket -F a0=17 -k raw_socket
+-a always,exit -F arch=b64 -S socket -F a0=3 -k packet_socket
+
+## 4. 内核模块与 preload（隧道常配套伪装手法）
+-w /etc/ld.so.preload -p wa -k ld_preload
+-a always,exit -F arch=b64 -S finit_module -k module_load
+-a always,exit -F arch=b64 -S init_module -k module_load
+
+## 5. 落地目录
+-w /usr/local -p wa -k local_write
+-w /dev/shm -p wa -k devshm_write
+-w /tmp -p x -k tmp_exec
+
+## 6. 接口变化
+# auditd 看不到 netlink 内容，接口变化靠 systemd timer + ip monitor 脚本实现（见 SKILL.md Step 7）

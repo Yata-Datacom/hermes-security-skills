@@ -1,0 +1,125 @@
+# 隧道类 C2 家族矩阵（机器可读；人读版见 references/tunnel-c2-family.md）
+# 用途：脚本按家族取接口/配置/进程特征；新增家族只改这里
+version: 1
+families:
+  - id: softether
+    name: SoftEther
+    iface_regex: '^vpn_'
+    ports: [443, 8443, 992, 5555, 1194]
+    config_paths: ['/opt/softether-client', '/usr/local/softether', '/etc/softether', '~/.softether']
+    config_files: ['vpn_client.config', 'vpn_server.config', 'hamcore.se2']
+    process_names: [vpnclient, vpncmd, vpnserver, vpnbridge]
+    elf_markers: ['SoftEther', 'hamcore.se2']
+    dns_domains: ['softether.net']
+    strength: '接口 + .se2 双命中即可定性'
+
+  - id: wireguard
+    name: WireGuard
+    iface_regex: '^(wg[0-9]+|wg-.*)'
+    ports: [51820, 51821]
+    proto: udp
+    config_paths: ['/etc/wireguard']
+    config_files: ['wg0.conf']
+    process_names: [wg, wg-quick]
+    elf_markers: ['wireguard']
+    dns_domains: []
+    strength: 'wg show 存在非自家 peer'
+
+  - id: openvpn
+    name: OpenVPN
+    iface_regex: '^(tun[0-9]+|tap[0-9]+)'
+    ports: [1194, 443]
+    config_paths: ['/etc/openvpn']
+    config_files: ['*.ovpn']
+    process_names: [openvpn]
+    elf_markers: ['openvpn']
+    dns_domains: []
+    strength: '配置路径 + tun 接口'
+
+  - id: frp
+    name: frp
+    iface_regex: null
+    ports: [7000]
+    config_paths: ['/etc/frp', '/usr/local/frp']
+    config_files: ['frpc.toml', 'frpc.ini', 'frps.toml']
+    process_names: [frpc, frps]
+    elf_markers: ['frp']
+    dns_domains: []
+    strength: '配置 + 到单 IP 多端口'
+
+  - id: chisel
+    name: chisel
+    iface_regex: null
+    ports: [80, 443]
+    config_paths: []
+    config_files: []
+    process_names: [chisel]
+    elf_markers: ['chisel']
+    dns_domains: []
+    strength: 'HTTP Upgrade 到固定路径（常 /ws）'
+
+  - id: gost
+    name: gost
+    iface_regex: null
+    ports: []
+    config_paths: []
+    config_files: []
+    process_names: [gost]
+    elf_markers: ['gost']
+    dns_domains: []
+    strength: '命令行明文 -L/-F'
+
+  - id: ngrok
+    name: ngrok
+    iface_regex: null
+    ports: [443]
+    config_paths: ['~/.ngrok2']
+    config_files: ['ngrok.yml']
+    process_names: [ngrok]
+    elf_markers: ['ngrok']
+    dns_domains: ['ngrok.io', 'ngrok-free.app']
+    strength: 'DNS 域名最直接'
+
+  - id: cloudflared
+    name: cloudflared
+    iface_regex: null
+    ports: [443, 7844]
+    config_paths: ['~/.cloudflared', '/etc/cloudflared']
+    config_files: ['config.yml']
+    process_names: [cloudflared]
+    elf_markers: ['cloudflared']
+    dns_domains: ['argotunnel.com', 'trycloudflare.com']
+    strength: 'DNS 域名 + QUIC 出站'
+
+  - id: proxy_tun
+    name: tun2socks / mihomo / clash
+    iface_regex: '^(tun[0-9]+|utun|Meta)'
+    ports: [7890, 7891, 1080, 9090]
+    config_paths: ['/etc/mihomo', '~/.config/clash']
+    config_files: ['config.yaml']
+    process_names: [tun2socks, mihomo, clash, clash-meta]
+    elf_markers: ['tun2socks', 'mihomo', 'clash']
+    dns_domains: []
+    strength: 'TUN 接口 + 上游代理地址'
+
+  - id: xray_v2ray
+    name: Xray / V2Ray / Shadowsocks
+    iface_regex: null
+    ports: [1080, 8388, 443]
+    config_paths: ['/usr/local/etc/xray', '/usr/local/etc/v2ray', '/etc/shadowsocks']
+    config_files: ['config.json']
+    process_names: [xray, v2ray, ss-server, sslocal]
+    elf_markers: ['xray', 'v2ray', 'shadowsocks']
+    dns_domains: []
+    strength: 'config.json 的 inbounds/outbounds + 本地 socks 端口'
+
+  - id: web_tunnel
+    name: Web 型隧道（Neo-reGeorg / Stowaway / Venom）
+    iface_regex: null
+    ports: [80, 443]
+    config_paths: ['/var/www']
+    config_files: []
+    process_names: [php, java, python]
+    elf_markers: []
+    dns_domains: []
+    strength: '异常 URL 路径 + 基线外新可执行（需配合 webshell 排查）'

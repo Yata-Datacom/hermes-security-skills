@@ -2,7 +2,7 @@
 
 # Security Operations Skills
 
-**Two drop-in skills for AI agents — IP-ban orchestration with threat-intent analysis, and Linux threat hunting (ICMP/DNS tunnels, C2 beacons, DGA domains).**
+**Three drop-in skills for AI agents — IP-ban orchestration with threat-intent analysis, Linux threat hunting (ICMP/DNS tunnels, C2 beacons, DGA domains), and SoftEther-style tunnelling-C2 triage, forensics and defence.**
 
 <sub>[**English**](README.md) · [**简体中文**](README.zh-CN.md)</sub>
 
@@ -13,12 +13,13 @@
 
 </div>
 
-Two skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledge/` + `references/`) that an AI agent can load directly. Both are production-tested versions, genericised and sanitised for public release.
+Three skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledge/` + `references/`) that an AI agent can load directly. Both are production-tested versions, genericised and sanitised for public release.
 
 | Skill | Role | Core capabilities |
 |---|---|---|
 | [`ip-ban-enforcement`](./ip-ban-enforcement) | Attack-source triage and ban execution | Six-mode ban engine (full sync / daily delta / IPS signature scan / data analysis / trend report / auto maintenance); **threat-intent analysis engine** (4 features → 5 intent classes + confidence; dual output: real-time ban tagging + daily attacker profile); ASN discovery with subnet-level blocking; residential-ISP false-positive exemption; GeoIP cache; aging verification |
 | [`linux-threat-hunter`](./linux-threat-hunter) | Advanced Linux threat hunting | Trusts raw packet length and behaviour, **not** vendor alerts: ICMP tunnel / DNS tunnel / C2 beacon (interval coefficient of variation) / DGA domains (4-dimension score) / anomalous egress; behaviour scorer; auto-block (OUTPUT + FORWARD chains, timed release); self-learning case library |
+| [`softether-c2-detection`](./softether-c2-detection) | Tunnelling C2 triage and defence (SoftEther worked case) | Three-layer corroboration — host (files / processes / ELF strings) → network (`vpn_*` interfaces, routes, egress) → protocol (TLS CN vs SNI, ALPN) — plus IOC sweeps with a scored verdict; six-dimension false-positive baseline that separates an in-house VPN from a backdoor; `vpn_client.config` forensics (endpoint / Hub / account); four traffic dimensions (up-down symmetry, packet-size mix, heartbeat IA-CV, handshake layer) with measured A/B calibration; host and network IOC scans, forensics collection, response playbook and hardening (egress allowlist, auditd, new-interface alerting, DNS blackhole) |
 
 ## Design stance
 
@@ -34,7 +35,7 @@ Both directories are standard skill packages:
 
 ```bash
 # e.g. for Hermes Agent: drop them into the skills directory
-cp -r ip-ban-enforcement linux-threat-hunter ~/.hermes/skills/
+cp -r ip-ban-enforcement linux-threat-hunter softether-c2-detection ~/.hermes/skills/
 ```
 
 Or grab the packaged zips from [Releases](../../releases).
@@ -57,6 +58,7 @@ Each skill ships two documents with identical content — `SKILL.md` (Chinese) a
 - Capture: `tcpdump` (required) / `tshark` (optional, richer fields)
 - Blocking: `ipset` (optional) / `iptables`
 - Attribution: system `whois`, `ip-api.com` (batch GeoIP)
+- Forensics: `strings` (optional, `grep -a` fallback) / `sha256sum`
 
 ## Disclaimer
 
