@@ -13,7 +13,7 @@
 
 </div>
 
-Three skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledge/` + `references/`) that an AI agent can load directly. Both are production-tested versions, genericised and sanitised for public release.
+Three skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledge/` + `references/`) that an AI agent can load directly. All are production-tested versions, genericised and sanitised for public release.
 
 | Skill | Role | Core capabilities |
 |---|---|---|
@@ -31,7 +31,7 @@ Three skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledg
 
 ## Install
 
-Both directories are standard skill packages:
+All directories are standard skill packages:
 
 ```bash
 # e.g. for Hermes Agent: drop them into the skills directory
