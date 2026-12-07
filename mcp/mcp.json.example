@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hermes-sec": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Yata-Datacom/hermes-security-skills",
+        "hermes-sec-mcp"
+      ]
+    }
+  }
+}

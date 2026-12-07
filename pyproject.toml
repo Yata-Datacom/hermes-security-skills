@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hermes-sec-mcp"
+version = "0.1.0"
+description = "Serve the hermes-security-skills repository (IP-ban orchestration, Linux threat hunting, SoftEther tunnelling-C2 triage) to any MCP client."
+readme = "mcp/README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["mcp", "security", "threat-hunting", "incident-response", "agent"]
+dependencies = ["mcp>=2.0,<3"]
+
+[project.scripts]
+hermes-sec-mcp = "hermes_sec_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp/src/hermes_sec_mcp"]
+
+# Bundle every skill directory into the wheel so `uvx --from git+…` works
+# without cloning: resolution order is --root > $HERMES_SEC_SKILLS_ROOT >
+# bundled copy > git checkout > ~/.hermes/skills.
+[tool.hatch.build.targets.wheel.force-include]
+"ip-ban-enforcement" = "hermes_sec_mcp/skills/ip-ban-enforcement"
+"linux-threat-hunter" = "hermes_sec_mcp/skills/linux-threat-hunter"
+"softether-c2-detection" = "hermes_sec_mcp/skills/softether-c2-detection"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "mcp",
+  "ip-ban-enforcement",
+  "linux-threat-hunter",
+  "softether-c2-detection",
+  "README.md",
+  "README.zh-CN.md",
+  "LICENSE",
+]

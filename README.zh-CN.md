@@ -51,6 +51,30 @@ cp -r ip-ban-enforcement linux-threat-hunter softether-c2-detection ~/.hermes/sk
 
 > 装上去就能开始用，配置是「用着用着按需调」，不是「装之前必须先填表」。
 
+## 作为 MCP 服务器使用（可选）
+
+这三个技能同时打包成一个 MCP 服务器，Claude Desktop、Cursor、Windsurf、Hermes 或你自己的 agent 可以直接以工具形式调用，不必手工粘贴 markdown：
+
+```jsonc
+{
+  "mcpServers": {
+    "hermes-sec": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/Yata-Datacom/hermes-security-skills", "hermes-sec-mcp"]
+    }
+  }
+}
+```
+
+| 能做 | 工具 |
+|---|---|
+| 读口径与知识库 | `list_skills`、`get_skill`、`search`、`read_file` |
+| 跑检测脚本 | `list_scripts`（先看 `needs_root` / `writes` / `posix_only`）、`run_script` |
+
+默认只读：任何会改动宿主机的动作（`iptables -A/-I/-D`、`ipset add`、`systemctl stop`、`crontab -`、`rm -rf`、`auto_block.sh` …）都会被拒绝，除非服务以 `--allow-write` 启动**且**调用方传 `confirm=true`。长报告截断到 12 000 字符并落盘 `~/.cache/hermes-sec-mcp/`。
+
+细节、安全模型与 CLI：**[mcp/README.zh-CN.md](mcp/README.zh-CN.md)**。不需要就不用管它 —— 技能本体是纯 markdown + shell，单独也能用。
+
 ## 依赖
 
 - `python3`（以标准库为主）+ 可选 `pyyaml`

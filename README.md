@@ -52,6 +52,30 @@ Each skill ships two documents with identical content — `SKILL.md` (Chinese) a
 
 > In short: install it and start using it. Config is adjusted as you go, not filled in before you begin.
 
+## Use as an MCP server (optional)
+
+The same three skills also ship as a single MCP server, so Claude Desktop, Cursor, Windsurf, Hermes — or your own agent — can call them as tools instead of pasting markdown:
+
+```jsonc
+{
+  "mcpServers": {
+    "hermes-sec": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/Yata-Datacom/hermes-security-skills", "hermes-sec-mcp"]
+    }
+  }
+}
+```
+
+| What you get | Tools |
+|---|---|
+| Read the playbook & knowledge base | `list_skills`, `get_skill`, `search`, `read_file` |
+| Run a detection script | `list_scripts` (shows `needs_root` / `writes` / `posix_only`), `run_script` |
+
+Read-only by default: anything that would change the host (`iptables -A/-I/-D`, `ipset add`, `systemctl stop`, `crontab -`, `rm -rf`, `auto_block.sh`, …) is refused unless the server was started with `--allow-write` **and** the call passes `confirm=true`. Long reports are truncated to 12 000 chars and written to `~/.cache/hermes-sec-mcp/`.
+
+Details, safety model and CLI: **[mcp/README.md](mcp/README.md)**. Don't want it? Ignore it — the skills themselves are pure markdown + shell and work on their own.
+
 ## Requirements
 
 - `python3` (standard library mostly) + optional `pyyaml`
