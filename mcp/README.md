@@ -110,3 +110,14 @@ Smoke test:
 ```bash
 uv run --with mcp>=2 --with pytest pytest mcp/tests -q
 ```
+
+## Gotchas (learned the hard way)
+
+Tested with `mcp` 2.3.0 on Python 3.12, Windows (client) + Linux (target host).
+
+- **Multi-segment resource templates need `{+path}`.** A plain `skill://{skill}/{path}` never matches `skill://x/knowledge/scoring.yaml` — a simple `{path}` variable cannot span `/`. Use `skill://{skill}/{+path}` (reserved expansion) and you get `knowledge/scoring.yaml` as the argument.
+- **The SDK rename is snake_case.** Current `mcp` exposes `InitializeResult.server_info`, `ResourceTemplate.uri_template`, `ListResourceTemplatesResult.resource_templates`, `CallToolResult.is_error`. Older examples on the web use camelCase (`serverInfo`, `uriTemplate`, `isError`) — write `getattr(x, "is_error", True)`-style fallbacks in tests so a minor SDK bump doesn't break them.
+- **`uvx --from git+https://…` needs a proxy where GitHub is blocked.** Set `HTTPS_PROXY`/`HTTP_PROXY` for the `uvx` process (not just the shell). `uv` caches the built wheel keyed by commit SHA, so the first run clones + builds (~30 s) and later starts are instant.
+- **Pass native paths to the subprocess on Windows.** Spawning the server from Git-Bash with `$PWD` gives `/c/Users/...`, which a native `python.exe` cannot open — convert first (`cygpath -m`).
+- **stdout is the wire protocol.** Any stray `print()` corrupts the JSON-RPC stream; all logging must go to `stderr` (that is why the startup line looks like `[hermes-sec-mcp 0.1.0] root=…`).
+- **`uv build` copies whatever is on disk.** Running a skill script during development drops `scripts/__pycache__/` into the wheel — `.gitignore` already covers `__pycache__/` and `*.pyc`; clean it before building a release.

@@ -109,3 +109,14 @@ mcp/
 ```bash
 uv run --with mcp>=2 --with pytest pytest mcp/tests -q
 ```
+
+## 踩坑记录（实测）
+
+环境：`mcp` 2.3.0 / Python 3.12，Windows 做客户端、Linux 做目标机。
+
+- **多段 resource 模板必须用 `{+path}`。** 写成 `skill://{skill}/{path}` 时，`skill://x/knowledge/scoring.yaml` **永远匹配不上** —— 普通 `{path}` 变量不能跨 `/`。改成 `skill://{skill}/{+path}`（保留展开）后，参数才会是 `knowledge/scoring.yaml`。
+- **SDK 新版属性是蛇形命名。** 当前 `mcp` 里是 `InitializeResult.server_info`、`ResourceTemplate.uri_template`、`ListResourceTemplatesResult.resource_templates`、`CallToolResult.is_error`；网上很多示例还写驼峰（`serverInfo` / `uriTemplate` / `isError`）。写测试时用 `getattr(x, "is_error", True)` 这类降级写法，小版本升级就不会炸。
+- **`uvx --from git+https://…` 在 GitHub 不通的网络里要走代理。** 代理变量要设在 `uvx` 进程环境上（只设 shell 里不够）。`uv` 按 commit SHA 缓存构建产物：首次 clone+构建约 30 秒，之后启动是秒开。
+- **Windows 下给子进程传原生路径。** 从 Git-Bash 启动服务时 `$PWD` 是 `/c/Users/...`，原生 `python.exe` 打不开，需先 `cygpath -m` 转成 `C:/...`。
+- **stdout 就是线协议。** 任何多余的 `print()` 都会污染 JSON-RPC 流，日志一律走 `stderr`（所以启动行长这样：`[hermes-sec-mcp 0.1.0] root=…`）。
+- **`uv build` 照单全收磁盘上的东西。** 开发时跑过技能脚本会遗留 `scripts/__pycache__/` 一起打进 wheel；`.gitignore` 已覆盖 `__pycache__/` 与 `*.pyc`，发版前顺手清一下。
