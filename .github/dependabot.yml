@@ -12,11 +12,3 @@ updates:
     schedule:
       interval: monthly
     labels: ["dependencies", "ci"]
-
-
-  - package-ecosystem: pip
-    directory: "/mcp"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    labels: ["dependencies"]
