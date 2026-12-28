@@ -16,8 +16,9 @@ import os
 import sys
 from pathlib import Path
 
-from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+from mcp import ClientSession, StdioServerParameters
 
 REPO = Path(os.environ.get("HERMES_SEC_SKILLS_ROOT",
                            Path(__file__).resolve().parents[2])).resolve()
@@ -41,7 +42,7 @@ def text_of(result) -> str:
 def blocked_of(result) -> dict:
     try:
         return json.loads(text_of(result))
-    except Exception:
+    except (json.JSONDecodeError, TypeError):
         return {}
 
 
@@ -60,8 +61,7 @@ async def run() -> None:
     if not os.environ.get("HERMES_SEC_MCP_USE_BUNDLED"):
         args += ["--root", str(REPO)]
     params = StdioServerParameters(command=PY, args=args, env=env)
-    async with stdio_client(params) as (read, write):
-        async with ClientSession(read, write) as s:
+    async with stdio_client(params) as (read, write), ClientSession(read, write) as s:
             init = await s.initialize()
             check("initialize handshake", getattr(init, "server_info", None).name == "hermes-sec-mcp",
                   f"server_info={getattr(init, 'server_info', None)!r}")
