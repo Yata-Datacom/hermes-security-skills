@@ -1,5 +1,7 @@
 <div align="center">
 
+![CI](https://github.com/Yata-Datacom/hermes-security-skills/actions/workflows/ci.yml/badge.svg)
+
 # 安全运营技能包
 
 **三个可直接装载的 AI Agent 技能：IP 封禁编排与攻击意图分析、Linux 威胁狩猎（ICMP/DNS 隧道、C2 信标、DGA 域名）、SoftEther 类隧道 C2 排查取证与防御。**
