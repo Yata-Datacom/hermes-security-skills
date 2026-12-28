@@ -8,8 +8,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .server import VERSION, build
 from . import repo as R
+from .server import VERSION, build
 
 
 def main(argv: list[str] | None = None) -> int:

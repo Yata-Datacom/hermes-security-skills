@@ -2,5 +2,5 @@
 
 from .server import VERSION, build
 
-__all__ = ["build", "VERSION"]
+__all__ = ["VERSION", "build"]
 __version__ = VERSION

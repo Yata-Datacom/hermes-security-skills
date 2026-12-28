@@ -126,7 +126,7 @@ def build(root: Path, allow_write: bool = False) -> MCPServer:
         cmd += list(args or [])
         env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+            r = subprocess.run(cmd, check=False, capture_output=True, text=True, encoding="utf-8",
                                errors="replace", timeout=180, cwd=str(d), env=env)
         except subprocess.TimeoutExpired:
             return _dump({"script": script, "timeout_s": 180, "hint": "long-running capture? run it on the host"})
