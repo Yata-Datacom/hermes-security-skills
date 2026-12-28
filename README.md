@@ -1,5 +1,7 @@
 <div align="center">
 
+![CI](https://github.com/Yata-Datacom/hermes-security-skills/actions/workflows/ci.yml/badge.svg)
+
 # Security Operations Skills
 
 **Three drop-in skills for AI agents — IP-ban orchestration with threat-intent analysis, Linux threat hunting (ICMP/DNS tunnels, C2 beacons, DGA domains), and SoftEther-style tunnelling-C2 triage, forensics and defence.**
