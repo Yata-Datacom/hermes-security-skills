@@ -23,6 +23,28 @@ Three skills, each a self-contained package (`SKILL.md` + `scripts/` + `knowledg
 | [`linux-threat-hunter`](./linux-threat-hunter) | Advanced Linux threat hunting | Trusts raw packet length and behaviour, **not** vendor alerts: ICMP tunnel / DNS tunnel / C2 beacon (interval coefficient of variation) / DGA domains (4-dimension score) / anomalous egress; behaviour scorer; auto-block (OUTPUT + FORWARD chains, timed release); self-learning case library |
 | [`softether-c2-detection`](./softether-c2-detection) | Tunnelling C2 triage and defence (SoftEther worked case) | Three-layer corroboration — host (files / processes / ELF strings) → network (`vpn_*` interfaces, routes, egress) → protocol (TLS CN vs SNI, ALPN) — plus IOC sweeps with a scored verdict; six-dimension false-positive baseline that separates an in-house VPN from a backdoor; `vpn_client.config` forensics (endpoint / Hub / account); four traffic dimensions (up-down symmetry, packet-size mix, heartbeat IA-CV, handshake layer) with measured A/B calibration; host and network IOC scans, forensics collection, response playbook and hardening (egress allowlist, auditd, new-interface alerting, DNS blackhole) |
 
+## SecOps dashboard
+
+A static, build-free console that visualises all three skills on **synthetic demo data** ([`dashboard/`](./dashboard), data contract in [`dashboard/SCHEMA.md`](./dashboard/SCHEMA.md)). No backend, no dependencies — serve it with any static server and open it in a browser:
+
+```bash
+cd dashboard
+python3 -m http.server 8080   # open http://localhost:8080/
+```
+
+Every value on screen is synthetic (RFC 5737 documentation IPs, `DEMO-*` hostnames); the console never touches real logs, firewalls or networks. Four views:
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/hermes-visual-overview.png" alt="Overview: ban KPIs, intent mix, top source countries, PERMA-BAN list" width="48%"/></td>
+    <td><img src="docs/screenshots/hermes-visual-intent.png" alt="Intent analysis: intent timeline and attacker profiles" width="48%"/></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/hermes-visual-hunt.png" alt="Hunting findings: ICMP/DNS tunnel, C2 beacon, DGA detections" width="48%"/></td>
+    <td><img src="docs/screenshots/hermes-visual-pipeline.png" alt="Ban orchestration: detected, triaged, intent, banned, observing, cleaned" width="48%"/></td>
+  </tr>
+</table>
+
 ## Design stance
 
 - **Raw evidence only** — no trust in firewall vendor alerts; only capture lengths, byte ratios and raw log lines
