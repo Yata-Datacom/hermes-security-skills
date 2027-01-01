@@ -1,0 +1,1219 @@
+{
+  "meta": {
+    "generated_at": "2027-01-01T21:04:00+08:00",
+    "seed": 20260722,
+    "source": "synthetic-demo",
+    "safety_note": "全部为合成演示数据；IP 取自 RFC 5737 文档段，主机名 DEMO-* 前缀。",
+    "window_days": 14
+  },
+  "bans": {
+    "summary": {
+      "total_ips": 32,
+      "total_subnets": 6,
+      "new_this_week": 5,
+      "aged_candidates": 4,
+      "residential_suspects": 0,
+      "bulletproof": 5
+    },
+    "entries": [
+      {
+        "ip": "203.0.113.142",
+        "kind": "ip",
+        "source": "ips_signature",
+        "intent": "recon",
+        "confidence": 0.5,
+        "status": "active",
+        "banned_at": "2026-11-20T08:04:00+08:00",
+        "last_seen": "2026-11-25T08:04:00+08:00",
+        "country": "NL",
+        "asn": "AS9847",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.160",
+        "kind": "ip",
+        "source": "attack_log",
+        "intent": "abuse",
+        "confidence": 0.59,
+        "status": "active",
+        "banned_at": "2026-12-15T17:04:00+08:00",
+        "last_seen": "2026-12-20T17:04:00+08:00",
+        "country": "SG",
+        "asn": "AS44974",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.140",
+        "kind": "ip",
+        "source": "waf",
+        "intent": "brute",
+        "confidence": 0.96,
+        "status": "active",
+        "banned_at": "2026-11-28T11:04:00+08:00",
+        "last_seen": "2026-11-30T11:04:00+08:00",
+        "country": "US",
+        "asn": "AS43899",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.197",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "recon",
+        "confidence": 0.52,
+        "status": "active",
+        "banned_at": "2026-12-12T09:04:00+08:00",
+        "last_seen": "2026-12-15T09:04:00+08:00",
+        "country": "DE",
+        "asn": "AS2525",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.120",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "brute",
+        "confidence": 0.53,
+        "status": "active",
+        "banned_at": "2026-12-10T10:04:00+08:00",
+        "last_seen": "2026-12-11T10:04:00+08:00",
+        "country": "BR",
+        "asn": "AS64942",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.218",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "recon",
+        "confidence": 0.49,
+        "status": "active",
+        "banned_at": "2026-11-27T12:04:00+08:00",
+        "last_seen": "2026-11-30T12:04:00+08:00",
+        "country": "US",
+        "asn": "AS19648",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.177",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "recon",
+        "confidence": 0.68,
+        "status": "active",
+        "banned_at": "2026-11-26T05:04:00+08:00",
+        "last_seen": "2026-12-01T05:04:00+08:00",
+        "country": "CN",
+        "asn": "AS5694",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.109",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "brute",
+        "confidence": 0.85,
+        "status": "aged_candidate",
+        "banned_at": "2026-12-27T01:04:00+08:00",
+        "last_seen": "2027-01-01T01:04:00+08:00",
+        "country": "US",
+        "asn": "AS18956",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.180",
+        "kind": "ip",
+        "source": "asn_discovery",
+        "intent": "botnet",
+        "confidence": 0.77,
+        "status": "active",
+        "banned_at": "2026-11-18T08:04:00+08:00",
+        "last_seen": "2026-11-23T08:04:00+08:00",
+        "country": "DE",
+        "asn": "AS46832",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.196",
+        "kind": "ip",
+        "source": "asn_discovery",
+        "intent": "exploit",
+        "confidence": 0.91,
+        "status": "active",
+        "banned_at": "2026-12-14T19:04:00+08:00",
+        "last_seen": "2026-12-19T19:04:00+08:00",
+        "country": "RU",
+        "asn": "AS53934",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "198.51.100.33.0/24",
+        "kind": "subnet",
+        "source": "ips_signature",
+        "intent": "abuse",
+        "confidence": 0.83,
+        "status": "active",
+        "banned_at": "2026-11-20T22:04:00+08:00",
+        "last_seen": "2026-11-25T22:04:00+08:00",
+        "country": "CN",
+        "asn": "AS23261",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.135",
+        "kind": "ip",
+        "source": "ips_signature",
+        "intent": "abuse",
+        "confidence": 0.37,
+        "status": "active",
+        "banned_at": "2026-12-08T11:04:00+08:00",
+        "last_seen": "2026-12-13T11:04:00+08:00",
+        "country": "CN",
+        "asn": "AS44284",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.239",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "botnet",
+        "confidence": 0.52,
+        "status": "active",
+        "banned_at": "2026-12-03T03:04:00+08:00",
+        "last_seen": "2026-12-08T03:04:00+08:00",
+        "country": "BR",
+        "asn": "AS30795",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "198.51.100.37.0/24",
+        "kind": "subnet",
+        "source": "attack_log",
+        "intent": "abuse",
+        "confidence": 0.85,
+        "status": "active",
+        "banned_at": "2026-11-21T14:04:00+08:00",
+        "last_seen": "2026-11-23T14:04:00+08:00",
+        "country": "IN",
+        "asn": "AS46374",
+        "residential": false,
+        "bulletproof": true
+      },
+      {
+        "ip": "203.0.113.117",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "botnet",
+        "confidence": 0.52,
+        "status": "active",
+        "banned_at": "2026-12-06T05:04:00+08:00",
+        "last_seen": "2026-12-07T05:04:00+08:00",
+        "country": "NL",
+        "asn": "AS26275",
+        "residential": false,
+        "bulletproof": true
+      },
+      {
+        "ip": "203.0.113.174",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "botnet",
+        "confidence": 0.56,
+        "status": "aged_candidate",
+        "banned_at": "2026-12-05T20:04:00+08:00",
+        "last_seen": "2026-12-05T20:04:00+08:00",
+        "country": "BR",
+        "asn": "AS10185",
+        "residential": false,
+        "bulletproof": true
+      },
+      {
+        "ip": "203.0.113.47",
+        "kind": "ip",
+        "source": "fail2ban",
+        "intent": "abuse",
+        "confidence": 0.76,
+        "status": "active",
+        "banned_at": "2026-12-21T17:04:00+08:00",
+        "last_seen": "2026-12-25T17:04:00+08:00",
+        "country": "SG",
+        "asn": "AS63617",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.95",
+        "kind": "ip",
+        "source": "attack_log",
+        "intent": "brute",
+        "confidence": 0.77,
+        "status": "active",
+        "banned_at": "2027-01-01T17:04:00+08:00",
+        "last_seen": "2027-01-06T17:04:00+08:00",
+        "country": "CN",
+        "asn": "AS32025",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.83",
+        "kind": "ip",
+        "source": "attack_log",
+        "intent": "recon",
+        "confidence": 0.82,
+        "status": "active",
+        "banned_at": "2026-12-20T22:04:00+08:00",
+        "last_seen": "2026-12-25T22:04:00+08:00",
+        "country": "NL",
+        "asn": "AS20251",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.69",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "brute",
+        "confidence": 0.41,
+        "status": "active",
+        "banned_at": "2026-11-24T01:04:00+08:00",
+        "last_seen": "2026-11-26T01:04:00+08:00",
+        "country": "DE",
+        "asn": "AS52989",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "198.51.100.20.0/24",
+        "kind": "subnet",
+        "source": "attack_log",
+        "intent": "exploit",
+        "confidence": 0.38,
+        "status": "active",
+        "banned_at": "2026-11-24T08:04:00+08:00",
+        "last_seen": "2026-11-26T08:04:00+08:00",
+        "country": "SG",
+        "asn": "AS52216",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.21",
+        "kind": "ip",
+        "source": "ssh_lowfreq",
+        "intent": "botnet",
+        "confidence": 0.74,
+        "status": "active",
+        "banned_at": "2026-12-29T19:04:00+08:00",
+        "last_seen": "2026-12-29T19:04:00+08:00",
+        "country": "CN",
+        "asn": "AS12948",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "198.51.100.24.0/24",
+        "kind": "subnet",
+        "source": "attack_log",
+        "intent": "abuse",
+        "confidence": 0.59,
+        "status": "active",
+        "banned_at": "2026-11-25T07:04:00+08:00",
+        "last_seen": "2026-11-29T07:04:00+08:00",
+        "country": "NL",
+        "asn": "AS11188",
+        "residential": false,
+        "bulletproof": true
+      },
+      {
+        "ip": "203.0.113.89",
+        "kind": "ip",
+        "source": "ips_signature",
+        "intent": "botnet",
+        "confidence": 0.48,
+        "status": "active",
+        "banned_at": "2026-12-15T03:04:00+08:00",
+        "last_seen": "2026-12-20T03:04:00+08:00",
+        "country": "SG",
+        "asn": "AS5722",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.172",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "abuse",
+        "confidence": 0.81,
+        "status": "active",
+        "banned_at": "2026-11-19T02:04:00+08:00",
+        "last_seen": "2026-11-19T02:04:00+08:00",
+        "country": "US",
+        "asn": "AS32775",
+        "residential": false,
+        "bulletproof": true
+      },
+      {
+        "ip": "198.51.100.18.0/24",
+        "kind": "subnet",
+        "source": "ssh_lowfreq",
+        "intent": "botnet",
+        "confidence": 0.63,
+        "status": "active",
+        "banned_at": "2026-12-10T11:04:00+08:00",
+        "last_seen": "2026-12-13T11:04:00+08:00",
+        "country": "NL",
+        "asn": "AS44499",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.205",
+        "kind": "ip",
+        "source": "ips_signature",
+        "intent": "brute",
+        "confidence": 0.7,
+        "status": "aged_candidate",
+        "banned_at": "2026-12-27T17:04:00+08:00",
+        "last_seen": "2026-12-27T17:04:00+08:00",
+        "country": "CN",
+        "asn": "AS25524",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.104",
+        "kind": "ip",
+        "source": "asn_discovery",
+        "intent": "abuse",
+        "confidence": 0.71,
+        "status": "active",
+        "banned_at": "2026-12-11T05:04:00+08:00",
+        "last_seen": "2026-12-15T05:04:00+08:00",
+        "country": "RU",
+        "asn": "AS41445",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.103",
+        "kind": "ip",
+        "source": "ips_signature",
+        "intent": "brute",
+        "confidence": 0.75,
+        "status": "aged_candidate",
+        "banned_at": "2026-12-16T03:04:00+08:00",
+        "last_seen": "2026-12-19T03:04:00+08:00",
+        "country": "SG",
+        "asn": "AS40272",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.186",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "recon",
+        "confidence": 0.82,
+        "status": "active",
+        "banned_at": "2026-11-18T13:04:00+08:00",
+        "last_seen": "2026-11-19T13:04:00+08:00",
+        "country": "CN",
+        "asn": "AS12991",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "198.51.100.18.0/24",
+        "kind": "subnet",
+        "source": "attack_log",
+        "intent": "brute",
+        "confidence": 0.85,
+        "status": "active",
+        "banned_at": "2026-12-25T18:04:00+08:00",
+        "last_seen": "2026-12-30T18:04:00+08:00",
+        "country": "SG",
+        "asn": "AS33692",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.89",
+        "kind": "ip",
+        "source": "asn_discovery",
+        "intent": "recon",
+        "confidence": 0.75,
+        "status": "active",
+        "banned_at": "2026-11-24T08:04:00+08:00",
+        "last_seen": "2026-11-24T08:04:00+08:00",
+        "country": "DE",
+        "asn": "AS31992",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.235",
+        "kind": "ip",
+        "source": "attack_log",
+        "intent": "abuse",
+        "confidence": 0.58,
+        "status": "active",
+        "banned_at": "2026-12-22T20:04:00+08:00",
+        "last_seen": "2026-12-25T20:04:00+08:00",
+        "country": "IN",
+        "asn": "AS53419",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.206",
+        "kind": "ip",
+        "source": "manual",
+        "intent": "botnet",
+        "confidence": 0.59,
+        "status": "active",
+        "banned_at": "2026-12-12T03:04:00+08:00",
+        "last_seen": "2026-12-13T03:04:00+08:00",
+        "country": "US",
+        "asn": "AS23577",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.78",
+        "kind": "ip",
+        "source": "waf",
+        "intent": "recon",
+        "confidence": 0.35,
+        "status": "active",
+        "banned_at": "2026-11-18T12:04:00+08:00",
+        "last_seen": "2026-11-20T12:04:00+08:00",
+        "country": "SG",
+        "asn": "AS43854",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.144",
+        "kind": "ip",
+        "source": "fail2ban",
+        "intent": "abuse",
+        "confidence": 0.48,
+        "status": "active",
+        "banned_at": "2026-12-06T05:04:00+08:00",
+        "last_seen": "2026-12-10T05:04:00+08:00",
+        "country": "US",
+        "asn": "AS43711",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.10",
+        "kind": "ip",
+        "source": "waf",
+        "intent": "brute",
+        "confidence": 0.97,
+        "status": "active",
+        "banned_at": "2027-01-01T05:04:00+08:00",
+        "last_seen": "2027-01-04T05:04:00+08:00",
+        "country": "BR",
+        "asn": "AS41147",
+        "residential": false,
+        "bulletproof": false
+      },
+      {
+        "ip": "203.0.113.21",
+        "kind": "ip",
+        "source": "fail2ban",
+        "intent": "botnet",
+        "confidence": 0.48,
+        "status": "duplicate",
+        "banned_at": "2026-12-15T03:04:00+08:00",
+        "last_seen": "2026-12-20T03:04:00+08:00",
+        "country": "NL",
+        "asn": "AS28989",
+        "residential": false,
+        "bulletproof": false
+      }
+    ]
+  },
+  "intent_timeline": {
+    "window_days": 14,
+    "points": [
+      {
+        "date": "2026-12-18",
+        "recon": 8,
+        "brute": 8,
+        "exploit": 5,
+        "botnet": 7,
+        "abuse": 3
+      },
+      {
+        "date": "2026-12-19",
+        "recon": 6,
+        "brute": 7,
+        "exploit": 6,
+        "botnet": 6,
+        "abuse": 6
+      },
+      {
+        "date": "2026-12-20",
+        "recon": 7,
+        "brute": 10,
+        "exploit": 3,
+        "botnet": 4,
+        "abuse": 5
+      },
+      {
+        "date": "2026-12-21",
+        "recon": 5,
+        "brute": 5,
+        "exploit": 8,
+        "botnet": 8,
+        "abuse": 5
+      },
+      {
+        "date": "2026-12-22",
+        "recon": 9,
+        "brute": 6,
+        "exploit": 8,
+        "botnet": 3,
+        "abuse": 8
+      },
+      {
+        "date": "2026-12-23",
+        "recon": 10,
+        "brute": 7,
+        "exploit": 3,
+        "botnet": 8,
+        "abuse": 6
+      },
+      {
+        "date": "2026-12-24",
+        "recon": 6,
+        "brute": 6,
+        "exploit": 8,
+        "botnet": 5,
+        "abuse": 7
+      },
+      {
+        "date": "2026-12-25",
+        "recon": 9,
+        "brute": 9,
+        "exploit": 3,
+        "botnet": 3,
+        "abuse": 6
+      },
+      {
+        "date": "2026-12-26",
+        "recon": 10,
+        "brute": 5,
+        "exploit": 7,
+        "botnet": 4,
+        "abuse": 6
+      },
+      {
+        "date": "2026-12-27",
+        "recon": 10,
+        "brute": 5,
+        "exploit": 7,
+        "botnet": 6,
+        "abuse": 3
+      },
+      {
+        "date": "2026-12-28",
+        "recon": 10,
+        "brute": 6,
+        "exploit": 4,
+        "botnet": 4,
+        "abuse": 7
+      },
+      {
+        "date": "2026-12-29",
+        "recon": 9,
+        "brute": 5,
+        "exploit": 6,
+        "botnet": 5,
+        "abuse": 7
+      },
+      {
+        "date": "2026-12-30",
+        "recon": 7,
+        "brute": 6,
+        "exploit": 7,
+        "botnet": 6,
+        "abuse": 5
+      },
+      {
+        "date": "2026-12-31",
+        "recon": 8,
+        "brute": 8,
+        "exploit": 13,
+        "botnet": 6,
+        "abuse": 3
+      },
+      {
+        "date": "2027-01-01",
+        "recon": 6,
+        "brute": 7,
+        "exploit": 12,
+        "botnet": 7,
+        "abuse": 3
+      }
+    ],
+    "profiles": [
+      {
+        "ip": "203.0.113.96",
+        "intent": "abuse",
+        "intent_label": "爬虫/CC滥用",
+        "confidence": 0.78,
+        "features": [
+          "high_freq",
+          "uri_narrow_repeat"
+        ],
+        "action": "短封即可（CC 规则已限速）",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.144",
+        "intent": "brute",
+        "intent_label": "暴力破解",
+        "confidence": 0.82,
+        "features": [
+          "oneWordTrojan×2",
+          "ssh_high×3"
+        ],
+        "action": "长封 + fail2ban 联动",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.20",
+        "intent": "botnet",
+        "intent_label": "僵尸网络",
+        "confidence": 0.66,
+        "features": [
+          "sql×4",
+          "oneWordTrojan×2",
+          "uri_narrow_repeat"
+        ],
+        "action": "子网段/ASN 级拦截",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.20",
+        "intent": "abuse",
+        "intent_label": "爬虫/CC滥用",
+        "confidence": 0.9,
+        "features": [
+          "dirFilter×27",
+          "uri_narrow_repeat",
+          "appFilter×10"
+        ],
+        "action": "短封即可（CC 规则已限速）",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.16",
+        "intent": "brute",
+        "intent_label": "暴力破解",
+        "confidence": 0.68,
+        "features": [
+          "oneWordTrojan×2",
+          "dirFilter×27",
+          "uri_narrow_repeat"
+        ],
+        "action": "长封 + fail2ban 联动",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.9",
+        "intent": "botnet",
+        "intent_label": "僵尸网络",
+        "confidence": 0.82,
+        "features": [
+          "oneWordTrojan×2",
+          "uri_narrow_repeat"
+        ],
+        "action": "子网段/ASN 级拦截",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.200",
+        "intent": "exploit",
+        "intent_label": "定向攻击",
+        "confidence": 0.69,
+        "features": [
+          "sql×4",
+          "uri_narrow_repeat"
+        ],
+        "action": "永久封 + 溯源分析 + 升级监控",
+        "trend": "0→1 ↑"
+      },
+      {
+        "ip": "203.0.113.88",
+        "intent": "recon",
+        "intent_label": "侦察扫描",
+        "confidence": 0.63,
+        "features": [
+          "oneWordTrojan×2",
+          "sql×4",
+          "uri_narrow_repeat"
+        ],
+        "action": "封禁观察（30天老化自动清理）",
+        "trend": "—"
+      },
+      {
+        "ip": "203.0.113.228",
+        "intent": "exploit",
+        "intent_label": "定向攻击",
+        "confidence": 0.56,
+        "features": [
+          "sql×4",
+          "high_freq",
+          "ssh_high×3"
+        ],
+        "action": "永久封 + 溯源分析 + 升级监控",
+        "trend": "—"
+      }
+    ]
+  },
+  "hunt_findings": [
+    {
+      "id": "H-005",
+      "category": "icmp_tunnel",
+      "category_label": "ICMP 隧道",
+      "severity": "review",
+      "score": 68,
+      "src": "203.0.113.23",
+      "dst": "198.51.100.60:8443",
+      "host": "DEMO-WEB-02",
+      "evidence": [
+        "TUNNEL"
+      ],
+      "metrics": {
+        "payload_avg": 410
+      },
+      "detected_at": "2027-01-01T06:04:00+08:00"
+    },
+    {
+      "id": "H-006",
+      "category": "c2_beacon",
+      "category_label": "C2 心跳",
+      "severity": "blocked",
+      "score": 110,
+      "src": "203.0.113.194",
+      "dst": "198.51.100.27:8443",
+      "host": "DEMO-WEB-01",
+      "evidence": [
+        "C2_KEEPALIVE",
+        "EXFIL"
+      ],
+      "metrics": {
+        "cv": 0.08,
+        "samples": 32,
+        "interval_avg_s": 30
+      },
+      "detected_at": "2026-12-31T18:04:00+08:00"
+    },
+    {
+      "id": "H-002",
+      "category": "dns_tunnel",
+      "category_label": "DNS 隧道",
+      "severity": "blocked",
+      "score": 105,
+      "src": "203.0.113.35",
+      "dst": "198.51.100.9:8443",
+      "host": "DEMO-WEB-01",
+      "evidence": [
+        "TUNNEL",
+        "EXFIL"
+      ],
+      "metrics": {
+        "resp_max": 1620
+      },
+      "detected_at": "2026-12-30T17:04:00+08:00"
+    },
+    {
+      "id": "H-007",
+      "category": "exfil",
+      "category_label": "异常外联",
+      "severity": "review",
+      "score": 88,
+      "src": "203.0.113.172",
+      "dst": "198.51.100.44:53",
+      "host": "DEMO-WEB-01",
+      "evidence": [
+        "EXFIL"
+      ],
+      "metrics": {
+        "up_down_ratio": 2.3,
+        "up_bytes": 184320
+      },
+      "detected_at": "2026-12-30T11:04:00+08:00"
+    },
+    {
+      "id": "H-004",
+      "category": "dga",
+      "category_label": "DGA 域名",
+      "severity": "review",
+      "score": 62,
+      "src": "203.0.113.122",
+      "dst": "198.51.100.39:80",
+      "host": "DEMO-CI-01",
+      "evidence": [
+        "DGA"
+      ],
+      "metrics": {
+        "entropy": 3.9,
+        "vowel_ratio": 0.12
+      },
+      "detected_at": "2026-12-30T06:04:00+08:00"
+    },
+    {
+      "id": "H-003",
+      "category": "c2_beacon",
+      "category_label": "C2 心跳",
+      "severity": "review",
+      "score": 75,
+      "src": "203.0.113.97",
+      "dst": "198.51.100.21:8443",
+      "host": "DEMO-CI-01",
+      "evidence": [
+        "C2_KEEPALIVE"
+      ],
+      "metrics": {
+        "cv": 0.11,
+        "samples": 18,
+        "interval_avg_s": 60
+      },
+      "detected_at": "2026-12-30T03:04:00+08:00"
+    },
+    {
+      "id": "H-009",
+      "category": "scan",
+      "category_label": "扫描/爆破外联",
+      "severity": "info",
+      "score": 30,
+      "src": "203.0.113.163",
+      "dst": "198.51.100.24:443",
+      "host": "DEMO-DB-01",
+      "evidence": [
+        "SCAN"
+      ],
+      "metrics": {
+        "sensitive_ports": 5
+      },
+      "detected_at": "2026-12-30T03:04:00+08:00"
+    },
+    {
+      "id": "H-001",
+      "category": "icmp_tunnel",
+      "category_label": "ICMP 隧道",
+      "severity": "blocked",
+      "score": 120,
+      "src": "203.0.113.31",
+      "dst": "198.51.100.35:22",
+      "host": "DEMO-WEB-01",
+      "evidence": [
+        "TUNNEL"
+      ],
+      "metrics": {
+        "payload_avg": 940
+      },
+      "detected_at": "2026-12-29T23:04:00+08:00"
+    },
+    {
+      "id": "H-008",
+      "category": "dga",
+      "category_label": "DGA 域名",
+      "severity": "info",
+      "score": 45,
+      "src": "203.0.113.157",
+      "dst": "198.51.100.6:443",
+      "host": "DEMO-CI-01",
+      "evidence": [
+        "DGA"
+      ],
+      "metrics": {
+        "entropy": 3.2,
+        "vowel_ratio": 0.22
+      },
+      "detected_at": "2026-12-29T20:04:00+08:00"
+    },
+    {
+      "id": "H-010",
+      "category": "dns_tunnel",
+      "category_label": "DNS 隧道",
+      "severity": "review",
+      "score": 72,
+      "src": "203.0.113.227",
+      "dst": "198.51.100.36:80",
+      "host": "DEMO-DB-01",
+      "evidence": [
+        "TUNNEL"
+      ],
+      "metrics": {
+        "resp_max": 1480
+      },
+      "detected_at": "2026-12-29T17:04:00+08:00"
+    }
+  ],
+  "runs": [
+    {
+      "id": "R-1000",
+      "skill": "linux-threat-hunter",
+      "mode": "hunt",
+      "label": "全自动狩猎",
+      "started_at": "2027-01-01T21:04:00+08:00",
+      "duration_s": 225,
+      "status": "success",
+      "summary": "待清理 1 条（老化 44d）",
+      "changes": {
+        "added": 3,
+        "removed": 1
+      }
+    },
+    {
+      "id": "R-1005",
+      "skill": "ip-ban-enforcement",
+      "mode": "daily",
+      "label": "每日攻击增量",
+      "started_at": "2026-12-31T16:04:00+08:00",
+      "duration_s": 170,
+      "status": "success",
+      "summary": "无变化",
+      "changes": {
+        "added": 2,
+        "removed": 2
+      }
+    },
+    {
+      "id": "R-1002",
+      "skill": "ip-ban-enforcement",
+      "mode": "daily",
+      "label": "每日攻击增量",
+      "started_at": "2026-12-31T09:04:00+08:00",
+      "duration_s": 152,
+      "status": "success",
+      "summary": "命中 0 签名",
+      "changes": {
+        "added": 1,
+        "removed": 2
+      }
+    },
+    {
+      "id": "R-1008",
+      "skill": "ip-ban-enforcement",
+      "mode": "analyze",
+      "label": "一键分析",
+      "started_at": "2026-12-30T23:04:00+08:00",
+      "duration_s": 103,
+      "status": "success",
+      "summary": "无变化",
+      "changes": {
+        "added": 3,
+        "removed": 0
+      }
+    },
+    {
+      "id": "R-1012",
+      "skill": "ip-ban-enforcement",
+      "mode": "cleanup",
+      "label": "自动维护",
+      "started_at": "2026-12-30T09:04:00+08:00",
+      "duration_s": 201,
+      "status": "success",
+      "summary": "新封 2 IP（sql×3）",
+      "changes": {
+        "added": 2,
+        "removed": 0
+      }
+    },
+    {
+      "id": "R-1013",
+      "skill": "ip-ban-enforcement",
+      "mode": "ips",
+      "label": "IPS 签名检测",
+      "started_at": "2026-12-29T18:04:00+08:00",
+      "duration_s": 157,
+      "status": "partial",
+      "summary": "命中 0 签名",
+      "changes": {
+        "added": 2,
+        "removed": 2
+      }
+    },
+    {
+      "id": "R-1011",
+      "skill": "ip-ban-enforcement",
+      "mode": "sync",
+      "label": "每周全量同步",
+      "started_at": "2026-12-29T15:04:00+08:00",
+      "duration_s": 229,
+      "status": "success",
+      "summary": "新增 3 IP + 1 子网段",
+      "changes": {
+        "added": 3,
+        "removed": 0
+      }
+    },
+    {
+      "id": "R-1009",
+      "skill": "ip-ban-enforcement",
+      "mode": "daily",
+      "label": "每日攻击增量",
+      "started_at": "2026-12-29T10:04:00+08:00",
+      "duration_s": 240,
+      "status": "success",
+      "summary": "发现 1 个疑似 Beacon",
+      "changes": {
+        "added": 0,
+        "removed": 2
+      }
+    },
+    {
+      "id": "R-1001",
+      "skill": "ip-ban-enforcement",
+      "mode": "ips",
+      "label": "IPS 签名检测",
+      "started_at": "2026-12-28T11:04:00+08:00",
+      "duration_s": 53,
+      "status": "success",
+      "summary": "新封 2 IP（sql×3）",
+      "changes": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    {
+      "id": "R-1010",
+      "skill": "ip-ban-enforcement",
+      "mode": "ips",
+      "label": "IPS 签名检测",
+      "started_at": "2026-12-28T07:04:00+08:00",
+      "duration_s": 89,
+      "status": "failed",
+      "summary": "新增 3 IP + 1 子网段",
+      "changes": {
+        "added": 2,
+        "removed": 1
+      }
+    },
+    {
+      "id": "R-1003",
+      "skill": "ip-ban-enforcement",
+      "mode": "analyze",
+      "label": "一键分析",
+      "started_at": "2026-12-27T23:04:00+08:00",
+      "duration_s": 233,
+      "status": "success",
+      "summary": "待清理 1 条（老化 44d）",
+      "changes": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    {
+      "id": "R-1007",
+      "skill": "ip-ban-enforcement",
+      "mode": "daily",
+      "label": "每日攻击增量",
+      "started_at": "2026-12-27T13:04:00+08:00",
+      "duration_s": 126,
+      "status": "success",
+      "summary": "无变化",
+      "changes": {
+        "added": 3,
+        "removed": 0
+      }
+    },
+    {
+      "id": "R-1004",
+      "skill": "ip-ban-enforcement",
+      "mode": "cleanup",
+      "label": "自动维护",
+      "started_at": "2026-12-27T04:04:00+08:00",
+      "duration_s": 186,
+      "status": "success",
+      "summary": "命中 0 签名",
+      "changes": {
+        "added": 2,
+        "removed": 2
+      }
+    },
+    {
+      "id": "R-1006",
+      "skill": "ip-ban-enforcement",
+      "mode": "sync",
+      "label": "每周全量同步",
+      "started_at": "2026-12-26T10:04:00+08:00",
+      "duration_s": 50,
+      "status": "success",
+      "summary": "发现 1 个疑似 Beacon",
+      "changes": {
+        "added": 0,
+        "removed": 2
+      }
+    }
+  ],
+  "pipeline": {
+    "stages": [
+      {
+        "state": "detected",
+        "label": "检测",
+        "desc": "fail2ban/WAF/攻击日志/低频SSH 多源命中",
+        "count": 52
+      },
+      {
+        "state": "triage",
+        "label": "研判",
+        "desc": "白名单 / 住宅ISP / Bulletproof 铁律过滤",
+        "count": 44
+      },
+      {
+        "state": "intent",
+        "label": "意图分析",
+        "desc": "规则权重+行为特征 → 5 类意图打标",
+        "count": 38
+      },
+      {
+        "state": "banned",
+        "label": "封禁执行",
+        "desc": "iptables PERMA-BAN + 子网段拦截",
+        "count": 33
+      },
+      {
+        "state": "observing",
+        "label": "观察期",
+        "desc": "GeoIP 缓存 / 老化验证（先查日志）",
+        "count": 9
+      },
+      {
+        "state": "cleaned",
+        "label": "清理",
+        "desc": "去重 + 老化删除（DRY-RUN 预览后执行）",
+        "count": 6
+      }
+    ],
+    "guards": [
+      "已在 PERMA-BAN → 自动跳过",
+      "白名单 → 绝对不封",
+      "住宅 ISP /24 → 不封，标『疑似误封』",
+      "Bulletproof /24 → 完整拦截",
+      "高危（sql/xss/webshell）→ 1 次即封"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes SecOps Console — 合成演示</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div class="brand-text">
+        <h1>HERMES <span>SECOPS CONSOLE</span></h1>
+        <p class="brand-sub">ip-ban-enforcement · linux-threat-hunter · 数据为合成演示</p>
+      </div>
+    </div>
+    <nav class="views" id="nav">
+      <a href="#overview" data-view="overview">总览</a>
+      <a href="#intent" data-view="intent">意图分析</a>
+      <a href="#hunt" data-view="hunt">狩猎发现</a>
+      <a href="#pipeline" data-view="pipeline">封禁编排</a>
+    </nav>
+    <div class="meta-chip" id="meta-chip" title="数据生成信息"></div>
+  </header>
+
+  <div class="safety-banner">⚠ 本控制台仅可视化【合成样例数据】（RFC 5737 文档段 IP / DEMO-* 主机名），不连接真实日志、防火墙或网络。</div>
+
+  <main id="view-root">
+    <section id="view-overview" class="view"></section>
+    <section id="view-intent" class="view"></section>
+    <section id="view-hunt" class="view"></section>
+    <section id="view-pipeline" class="view"></section>
+  </main>
+
+  <footer class="foot">
+    hermes-security-skills · dashboard 无后端、无构建步骤 · <code>python3 -m http.server</code> 或直接静态打开
+  </footer>
+</div>
+
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
