@@ -22,6 +22,28 @@
 | [`linux-threat-hunter`](./linux-threat-hunter) | Linux 高级威胁狩猎 | 不信厂商告警，只信原始包长与行为特征：ICMP 隧道 / DNS 隧道 / C2 信标（间隔变异系数）/ DGA 域名（四维评分）/ 异常外联；行为评分器；自动封堵（本机 + 转发双链，定时解封）；案例库自学习 |
 | [`softether-c2-detection`](./softether-c2-detection) | 隧道类 C2 排查与防御（SoftEther 完整案例） | 三层交叉定性 —— 主机侧（文件 / 进程 / ELF 特征串）→ 网络侧（`vpn_*` 接口、路由、出站策略）→ 协议侧（证书 CN vs SNI、ALPN）—— 配合 IOC 扫描给出评分结论；六维度误报基线，把自家合法 VPN 与后门分开；`vpn_client.config` 取证（端点 / Hub / 账号）；流量四维特征（上下行对称度、包长分布、心跳 IA-CV、握手层）带实测 A/B 校准；主机与网络 IOC 扫描、取证保全、处置手册与加固（出站白名单、auditd、新接口告警、DNS 黑洞） |
 
+## SecOps 控制台
+
+静态、免构建的控制台，用**合成演示数据**可视化三个技能（[`dashboard/`](./dashboard)，数据口径见 [`dashboard/SCHEMA.md`](./dashboard/SCHEMA.md)）。无后端、无依赖，任意静态服务器即可打开：
+
+```bash
+cd dashboard
+python3 -m http.server 8080   # 打开 http://localhost:8080/
+```
+
+屏幕上所有数据均为合成（RFC 5737 文档段 IP、`DEMO-*` 主机名），不连接真实日志、防火墙或网络。四个视图：
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/hermes-visual-overview.png" alt="总览：封禁 KPI、意图分布、来源 TOP 国家、PERMA-BAN 列表" width="48%"/></td>
+    <td><img src="docs/screenshots/hermes-visual-intent.png" alt="意图分析：意图时间线与攻击者画像" width="48%"/></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/hermes-visual-hunt.png" alt="狩猎发现：ICMP/DNS 隧道、C2 心跳、DGA 域名等检出" width="48%"/></td>
+    <td><img src="docs/screenshots/hermes-visual-pipeline.png" alt="封禁编排：检测、研判、意图、执行、观察、清理流水线" width="48%"/></td>
+  </tr>
+</table>
+
 ## 设计取向
 
 - **只信原始证据** —— 不信防火墙厂商告警，只信抓包长度、字节比与日志原文
