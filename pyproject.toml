@@ -25,6 +25,7 @@ packages = ["mcp/src/hermes_sec_mcp"]
 "ip-ban-enforcement" = "hermes_sec_mcp/skills/ip-ban-enforcement"
 "linux-threat-hunter" = "hermes_sec_mcp/skills/linux-threat-hunter"
 "softether-c2-detection" = "hermes_sec_mcp/skills/softether-c2-detection"
+"k8s-triage" = "hermes_sec_mcp/skills/k8s-triage"
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -32,6 +33,7 @@ include = [
   "ip-ban-enforcement",
   "linux-threat-hunter",
   "softether-c2-detection",
+  "k8s-triage",
   "README.md",
   "README.zh-CN.md",
   "LICENSE",

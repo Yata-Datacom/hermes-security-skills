@@ -1,0 +1,19 @@
+NAME                    READY   STATUS    RESTARTS   AGE
+data-writer-0           0/1     Pending   0          6m
+
+LAST SEEN   TYPE      REASON            OBJECT                    MESSAGE
+3m          Warning   FailedMount       pod/data-writer-0         Unable to attach or mount volumes: unbound PVC: persistentvolumeclaim "data-pvc" not found or pending; timeout expired while waiting for all volumes to be attached
+1m          Warning   FailedAttachVolume pod/data-writer-0         Multi-Attach error for volume "pvc-9a8b7c6d" Volume is already used by pod(s) old-writer-0
+
+Name:             data-writer-0
+Namespace:        default
+Status:           Pending
+Containers:
+  writer:
+    State:          Waiting
+      Reason:       ContainerCreating
+Events:
+  Type     Reason       Age                From                       Message
+  ----     ------       ----               ----                       -------
+  Warning  FailedMount  3m (x9 over 6m)    kubelet                    Unable to attach or mount volumes: unbound PVC
+  Warning  FailedMount  1m (x2 over 1m)    multi-attach-detector      Multi-Attach error for volume "pvc-9a8b7c6d"

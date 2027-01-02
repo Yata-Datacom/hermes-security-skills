@@ -1,0 +1,27 @@
+NAME                       READY   STATUS             RESTARTS        AGE
+crasher-6d8f9-xyz89        0/1     CrashLoopBackOff   7 (2m ago)      14m
+
+LAST SEEN   TYPE      REASON            OBJECT                    MESSAGE
+1m          Warning   BackOff           pod/crasher-6d8f9-xyz89   Back-off restarting failed container app in pod crasher-6d8f9-xyz89_default(b4d3...)
+
+Name:             crasher-6d8f9-xyz89
+Namespace:        default
+Status:           Running
+Containers:
+  app:
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Tue, 01 Jan 2030 10:00:00 +0800
+      Finished:     Tue, 01 Jan 2030 10:00:42 +0800
+    Ready:          False
+    Restart Count:  7
+Conditions:
+  Type              Status
+  ContainersReady   False
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Warning  BackOff    1m (x12 over 14m)  kubelet            Back-off restarting failed container

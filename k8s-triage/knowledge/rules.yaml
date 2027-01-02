@@ -1,0 +1,296 @@
+# k8s-triage 排障规则库 — scripts/k8s_triage.py --diagnose 读取，编辑即生效。
+#
+# 规则 schema:
+#   scenarios:
+#     <scenario-name>:
+#       rules:
+#         - id: <unique-rule-id>
+#           when:            # 全部谓词 AND；event/pod 谓词任一匹配即通过（ANY）
+#             - kind: event    # reason=精确匹配 REASON 列(不区分大小写)，contains=MESSAGE 子串列表，regex=正则
+#             - kind: pod      # status=STATUS 前缀匹配，name_contains，restarts_gte
+#             - kind: describe # contains_all / contains_any / exit_code / last_state_reason / state_reason
+#           finding:        # 一句话结论（必须能被 evidence 支撑）
+#           severity: high|medium|low|info
+#           suggested_fix:  # 修复建议；写操作类建议加 manual_confirm: true（引擎自动追加「需人工确认」）
+#           confidence: 0-1
+#
+# 铁律：规则只做静态文本匹配，结论必须引用 evidence；规则未覆盖的情况交给 LLM 标注「推测」。
+
+scenarios:
+
+  # ── 场景 1：Pod Pending / 不可调度 ──────────────────────────────────────
+  pod-pending:
+    rules:
+      - id: pending-insufficient-cpu
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            reason: FailedScheduling
+            contains: ["Insufficient cpu"]
+        finding: "Pending 原因：节点 CPU 不足，调度器无法放置该 Pod"
+        severity: high
+        suggested_fix: "扩容节点池，或调低该 Pod 的 requests.cpu；先用 kubectl describe node 确认各节点 Allocatable 余量"
+        confidence: 0.9
+      - id: pending-insufficient-memory
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            reason: FailedScheduling
+            contains: ["Insufficient memory"]
+        finding: "Pending 原因：节点内存不足，调度器无法放置该 Pod"
+        severity: high
+        suggested_fix: "扩容节点池，或调低该 Pod 的 requests.memory"
+        confidence: 0.9
+      - id: pending-taint-untolerated
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            reason: FailedScheduling
+            contains: ["taint", "untolerated"]
+        finding: "Pending 原因：节点污点(taint)未被该 Pod 容忍"
+        severity: high
+        suggested_fix: "确认污点是否预期（kubectl describe node <node> | grep Taint）；预期则给 Pod 加对应 toleration，否则清理节点污点"
+        confidence: 0.85
+        manual_confirm: true
+      - id: pending-affinity-conflict
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            reason: FailedScheduling
+            contains: ["didn't match", "node affinity", "pod affinity", "anti-affinity"]
+        finding: "Pending 原因：亲和性/反亲和性规则与现有节点或 Pod 拓扑冲突"
+        severity: medium
+        suggested_fix: "检查 nodeSelector / nodeAffinity / podAntiAffinity 配置是否过严"
+        confidence: 0.75
+      - id: pending-node-unschedulable
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            contains: ["node(s) were unschedulable", "marked unschedulable", "cordoned"]
+        finding: "Pending 原因：目标节点处于 cordon/unschedulable 状态"
+        severity: medium
+        suggested_fix: "kubectl describe node 确认是否人为 cordon；恢复用 kubectl uncordon <node>（需人工确认）"
+        confidence: 0.8
+        manual_confirm: true
+      - id: pending-pvc-unbound
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            contains: ["volume node affinity conflict", "unbound immediate PersistentVolumeClaims", "waiting for first consumer"]
+        finding: "Pending 原因：依赖的 PVC 尚未绑定"
+        severity: high
+        suggested_fix: "kubectl get pvc -n <ns> 查看对应 PVC 是否 Pending，转入 storage-mount 场景排查"
+        confidence: 0.85
+
+  # ── 场景 2：CrashLoopBackOff / OOMKilled ────────────────────────────────
+  crashloop:
+    rules:
+      - id: crashloop-oomkilled
+        when:
+          - kind: pod
+            status: CrashLoopBackOff
+          - kind: describe
+            contains_all: ["OOMKilled"]
+        finding: "容器被 OOMKilled：内存超限被内核杀死，反复重启"
+        severity: high
+        suggested_fix: "调高 limits.memory，或排查应用内存泄漏；用 kubectl top pod 观察实际用量"
+        confidence: 0.9
+      - id: crashloop-exit-137-no-oom
+        when:
+          - kind: describe
+            exit_code: 137
+        finding: "容器退出码 137（SIGKILL）：常见于 OOM，也需排查节点内存压力或探针误杀"
+        severity: high
+        suggested_fix: "结合 describe 中 Reason 判断：OOMKilled 则加内存；否则检查 liveness probe 超时配置与节点 dmesg"
+        confidence: 0.7
+      - id: crashloop-waiting-state
+        when:
+          - kind: pod
+            status: CrashLoopBackOff
+          - kind: describe
+            state_reason: CrashLoopBackOff
+        finding: "Pod 处于 CrashLoopBackOff：容器启动即失败，kubelet 按指数退避重启"
+        severity: high
+        suggested_fix: "kubectl logs <pod> --previous 查看上一次崩溃日志定位根因"
+        confidence: 0.85
+      - id: crashloop-exit-1
+        when:
+          - kind: describe
+            exit_code: 1
+        finding: "容器以退出码 1 结束：应用自身错误（配置错误、依赖缺失、启动异常）"
+        severity: medium
+        suggested_fix: "kubectl logs <pod> --previous 看应用报错；核对 ConfigMap/Secret 挂载与环境变量"
+        confidence: 0.6
+      - id: crashloop-exit-0-restarts
+        when:
+          - kind: describe
+            exit_code: 0
+          - kind: pod
+            restarts_gte: 3
+        finding: "容器启动后立即正常退出（exit 0）但反复重启：入口命令未保持前台运行"
+        severity: medium
+        suggested_fix: "检查 command/args 是否误用一次性命令（如脚本跑完即退），应改为前台常驻进程"
+        confidence: 0.7
+      - id: crashloop-backoff-event
+        when:
+          - kind: event
+            reason: BackOff
+        finding: "事件中出现 BackOff：kubelet 重启容器进入退避等待"
+        severity: medium
+        suggested_fix: "这是 CrashLoop 的伴生现象，根因看容器退出原因"
+        confidence: 0.6
+
+  # ── 场景 3：ImagePullBackOff / ErrImagePull ─────────────────────────────
+  imagepull:
+    rules:
+      - id: imagepull-backoff-state
+        when:
+          - kind: pod
+            status: ImagePullBackOff
+        finding: "Pod 处于 ImagePullBackOff：镜像拉取失败后进入退避重试"
+        severity: high
+        suggested_fix: "看下方 events 的 MESSAGE 区分：tag 错误 / 认证失败 / 网络不通"
+        confidence: 0.9
+      - id: imagepull-errimagepull
+        when:
+          - kind: pod
+            status: ErrImagePull
+        finding: "Pod 处于 ErrImagePull：首次镜像拉取即失败"
+        severity: high
+        suggested_fix: "看 events MESSAGE 定位具体原因"
+        confidence: 0.9
+      - id: imagepull-not-found
+        when:
+          - kind: event
+            contains: ["not found", "manifest unknown", "manifest for", "invalid reference format"]
+        finding: "镜像或 tag 不存在：仓库中找不到该镜像版本"
+        severity: high
+        suggested_fix: "核对镜像名与 tag 拼写；确认镜像已推送到仓库（docker/nerdctl pull 验证）"
+        confidence: 0.85
+      - id: imagepull-unauthorized
+        when:
+          - kind: event
+            contains: ["unauthorized", "authentication required", "401", "pull access denied", "pull secret"]
+        finding: "镜像拉取认证失败：仓库要求凭据但 Pod 未配置或 imagePullSecrets 无效"
+        severity: high
+        suggested_fix: "创建/更新 imagePullSecret 并在 Pod spec 引用（kubectl create secret docker-registry ...，需人工确认）"
+        confidence: 0.8
+        manual_confirm: true
+      - id: imagepull-network
+        when:
+          - kind: event
+            contains: ["no such host", "i/o timeout", "connection refused", "tls handshake", "x509", "net/http"]
+        finding: "镜像拉取网络失败：DNS 解析、连接或 TLS 问题"
+        severity: high
+        suggested_fix: "在节点上验证 registry 连通性（curl/nc），检查代理与证书配置"
+        confidence: 0.75
+      - id: imagepull-rate-limit
+        when:
+          - kind: event
+            contains: ["toomanyrequests", "rate limit", "429"]
+        finding: "镜像拉取被限流：registry 配额耗尽（常见于 Docker Hub 匿名拉取）"
+        severity: medium
+        suggested_fix: "配置 imagePullSecrets 使用认证账号，或迁移到私有 registry（需人工确认）"
+        confidence: 0.8
+        manual_confirm: true
+
+  # ── 场景 4：Service 无 Endpoints ────────────────────────────────────────
+  service-no-endpoints:
+    rules:
+      - id: endpoints-empty
+        when:
+          - kind: event
+            contains: ["no endpoints", "endpoints are empty"]
+        finding: "Service 没有可用 Endpoints：后端 Pod 不匹配或未就绪"
+        severity: high
+        suggested_fix: "kubectl get endpoints <svc> -n <ns> 确认；对照 selector 与 Pod label"
+        confidence: 0.85
+      - id: endpoints-selector-mismatch
+        when:
+          - kind: describe
+            contains_all: ["Selector"]
+          - kind: event
+            contains: ["no endpoints", "0/1 endpoints", "has no endpoints"]
+        finding: "Endpoints 为空的常见根因：selector 与 Pod label 不匹配"
+        severity: high
+        suggested_fix: "kubectl get svc <svc> --show-labels 与 kubectl get pods --show-labels 对比；修正 selector 或 Pod label"
+        confidence: 0.6
+      - id: endpoints-readiness-failed
+        when:
+          - kind: describe
+            contains_all: ["Readiness probe failed"]
+        finding: "后端 Pod 未通过 readiness 探针：即使进程在跑也不会进 Endpoints"
+        severity: high
+        suggested_fix: "kubectl describe pod 看探针配置与失败详情；核对探针路径/端口/超时"
+        confidence: 0.8
+      - id: endpoints-no-pods-notready
+        when:
+          - kind: pod
+            status: "Running"
+          - kind: describe
+            contains_all: ["Ready: False"]
+        finding: "Pod Running 但 Ready=False：就绪条件未满足，不会加入 Service Endpoints"
+        severity: medium
+        suggested_fix: "检查 readiness probe 与容器依赖（数据库、配置）是否可用"
+        confidence: 0.7
+
+  # ── 场景 5：PVC / 存储挂载失败 ──────────────────────────────────────────
+  storage-mount:
+    rules:
+      - id: mount-failed
+        when:
+          - kind: event
+            reason: FailedMount
+        finding: "卷挂载失败（FailedMount）：kubelet 无法把卷挂进 Pod"
+        severity: high
+        suggested_fix: "看 MESSAGE：PVC 未绑定 / 设备忙 / 路径不存在，分别处理"
+        confidence: 0.85
+      - id: mount-attach-failed
+        when:
+          - kind: event
+            reason: FailedAttachVolume
+        finding: "卷附加失败（FailedAttachVolume）：云盘/CSI 无法 attach 到节点"
+        severity: high
+        suggested_fix: "检查 VolumeAttachment 事件与 CSI 驱动日志；确认磁盘未被其他节点占用"
+        confidence: 0.8
+      - id: mount-multi-attach
+        when:
+          - kind: event
+            contains: ["Multi-Attach error", "is already exclusively attached"]
+        finding: "RWO 卷被多节点争抢：同一块独占盘被两个 Pod 同时调度"
+        severity: high
+        suggested_fix: "避免同一 RWO PVC 被跨节点并发挂载；缩容副本数或改用 RWX 存储类（需人工确认）"
+        confidence: 0.85
+        manual_confirm: true
+      - id: mount-pvc-pending
+        when:
+          - kind: pod
+            status: Pending
+          - kind: event
+            contains: ["persistentvolumeclaim", "PVC is Pending", "unbound Immediate PersistentVolumeClaims"]
+        finding: "PVC 处于 Pending：存储卷未绑定，Pod 因此无法调度/挂载"
+        severity: high
+        suggested_fix: "kubectl describe pvc <pvc> -n <ns> 看 Events：StorageClass 缺失 / 容量不足 / WaitForFirstConsumer"
+        confidence: 0.85
+      - id: mount-timeout
+        when:
+          - kind: event
+            contains: ["timed out waiting for the condition", "mount timeout", "Unable to attach or mount volumes"]
+        finding: "挂载超时：CSI/网络存储响应慢或节点存储组件异常"
+        severity: medium
+        suggested_fix: "检查对应 CSI driver Pod 状态与节点 kubelet 日志"
+        confidence: 0.65
+      - id: mount-pvc-status-pending
+        when:
+          - kind: describe
+            contains_all: ["PersistentVolumeClaim", "Pending"]
+        finding: "describe 中 PVC 状态为 Pending：存储供给链路未走完"
+        severity: medium
+        suggested_fix: "kubectl get pv,pvc -A 对照；确认 StorageClass provisioner 正常工作"
+        confidence: 0.6

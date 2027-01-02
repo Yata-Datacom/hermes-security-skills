@@ -1,0 +1,9 @@
+NAME                            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+data-pvc                       Bound    pvc-9a8b7c6d-1234-5678-9abc-def012345678   20Gi       RWO            standard       10d
+cache-pvc                      Bound    pvc-11223344-aaaa-bbbb-cccc-ddddeeeeffff   5Gi        RWX            standard       10d
+
+NAME                       READY   STATUS    RESTARTS   AGE
+data-writer-0             1/1     Running   0          2d
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+2d          Normal    SuccessfulAttachVolume  pod/data-writer-0    AttachVolume.Attach succeeded for volume "pvc-9a8b7c6d-1234-5678-9abc-def012345678"

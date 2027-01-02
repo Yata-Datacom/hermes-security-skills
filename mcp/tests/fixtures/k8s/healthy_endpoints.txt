@@ -1,0 +1,9 @@
+NAME              READY   STATUS    RESTARTS   AGE
+api-5b7c9-d4e2f   1/1     Running   0          30m
+api-5b7c9-a1b2c   1/1     Running   0          30m
+
+NAME              ENDPOINTS                                       AGE
+api-svc           10.244.1.31:8080,10.244.2.17:8080              2d
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+2d          Normal    EndpointUpdate    endpoint/api-svc            Updating endpoints api-svc

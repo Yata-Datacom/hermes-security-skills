@@ -1,0 +1,28 @@
+Name:             api-5b7c9-d4e2f
+Namespace:        default
+Priority:         0
+Node:             node-2/10.0.0.12
+Status:           Running
+IP:               10.244.1.31
+Containers:
+  api:
+    Image:        registry.local/api:v1.4.2
+    State:          Running
+      Started:      Mon, 30 Dec 2029 18:22:11 +0800
+    Last State:     Terminated
+      Reason:       Completed
+      Exit Code:    0
+    Ready:          True
+    Restart Count:  1
+Conditions:
+  Type              Status
+  Initialized       True
+  Ready             True
+  ContainersReady   True
+Events:
+  Type     Reason    Age                From               Message
+  ----     ------    ----               ----               -------
+  Normal   Scheduled 8d                 default-scheduler  Successfully assigned default/api-5b7c9-d4e2f to node-2
+  Normal   Pulling   8d                 kubelet            Pulling image "registry.local/api:v1.4.2"
+  Normal   Created   8d                 kubelet            Created container api
+  Normal   Started   8d                 kubelet            Started container api

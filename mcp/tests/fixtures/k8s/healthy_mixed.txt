@@ -1,0 +1,25 @@
+NAME                       READY   STATUS      RESTARTS   AGE
+checkout-0                 1/1     Running     0          4d
+checkout-1                 1/1     Running     0          4d
+
+NAME              ENDPOINTS                                       AGE
+checkout-svc      10.244.3.5:7000,10.244.4.9:7000               12d
+
+NAME                            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+checkout-data                   Bound    pvc-deadbeef-0000-1111-2222-333344445555   10Gi       RWO            standard       30d
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+4d          Normal    Scheduled         pod/checkout-0             Successfully assigned default/checkout-0 to node-3
+4d          Normal    Started           pod/checkout-0             Started container checkout
+12d         Normal    EndpointUpdate    endpoint/checkout-svc      Updating endpoints checkout-svc
+
+Name:             checkout-0
+Namespace:        default
+Status:           Running
+Containers:
+  checkout:
+    State:          Running
+    Ready:          True
+Conditions:
+  Type              Status
+  Ready             True

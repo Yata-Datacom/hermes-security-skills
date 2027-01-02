@@ -1,0 +1,11 @@
+NAME              READY   STATUS    RESTARTS   AGE
+api-5b7c9-d4e2f   0/1     Running   0          30m
+
+NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+api-svc      ClusterIP   10.96.213.7     <none>        80/TCP    2d
+
+NAME         ENDPOINTS   AGE
+api-svc      <none>      2d
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+4m          Warning   ProbeWarning      service/api-svc             no endpoints available for service "api-svc"

@@ -1,0 +1,31 @@
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+web-7f9b4c6d5-abc12            0/1     Pending   0          2m14s   <none>       <none>      <none>           <none>
+web-7f9b4c6d5-def34            0/1     Pending   0          2m13s   <none>       <none>      <none>           <none>
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+2m14s       Warning   FailedScheduling  pod/web-7f9b4c6d5-abc12     0/3 nodes are available: 3 Insufficient cpu. preemption: 0/3 nodes are available: 3 No preemption victims found for incoming pod.
+2m13s       Warning   FailedScheduling  pod/web-7f9b4c6d5-def34     0/3 nodes are available: 3 Insufficient cpu.
+
+Name:             web-7f9b4c6d5-abc12
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app=web
+Annotations:      <none>
+Status:           Pending
+IP:               
+Containers:
+  web:
+    Image:        registry.local/web:1.2.3
+    Requests:
+      cpu:     4
+      memory:  8Gi
+Conditions:
+  Type              Status
+  PodScheduled      False
+  reason:           Unschedulable
+Events:
+  Type     Reason            Age                From               Message
+  ----     ------            ----               ----               -------
+  Warning  FailedScheduling  2m14s (x3 over 3m) default-scheduler  0/3 nodes are available: 3 Insufficient cpu.
