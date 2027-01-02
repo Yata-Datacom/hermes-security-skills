@@ -1,0 +1,27 @@
+NAME                       READY   STATUS      RESTARTS   AGE
+web-7f9b4c6d5-abc12        1/1     Running     0          3d
+web-7f9b4c6d5-def34        1/1     Running     0          3d
+api-5b7c9-d4e2f            1/1     Running     0          5d
+
+LAST SEEN   TYPE      REASON            OBJECT                      MESSAGE
+3d          Normal    Scheduled         pod/web-7f9b4c6d5-abc12     Successfully assigned default/web-7f9b4c6d5-abc12 to node-1
+3d          Normal    Started           pod/web-7f9b4c6d5-abc12     Started container web
+5d          Normal    Started           pod/api-5b7c9-d4e2f         Started container api
+
+Name:             web-7f9b4c6d5-abc12
+Namespace:        default
+Status:           Running
+Containers:
+  web:
+    State:          Running
+      Started:      Wed, 01 Jan 2030 09:00:00 +0800
+    Ready:          True
+    Restart Count:  0
+Conditions:
+  Type              Status
+  PodScheduled      True
+  ContainersReady   True
+Events:
+  Type     Reason    Age   From               Message
+  ----     ------    ----  ----               -------
+  Normal   Scheduled 3d    default-scheduler  Successfully assigned default/web-7f9b4c6d5-abc12 to node-1

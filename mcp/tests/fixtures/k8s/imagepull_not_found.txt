@@ -1,0 +1,19 @@
+NAME                    READY   STATUS             RESTARTS   AGE
+api-5b7c9-d4e2f         0/1     ImagePullBackOff   0          5m
+worker-2a8-f1c3         0/1     ErrImagePull       0          4m
+
+LAST SEEN   TYPE      REASON           OBJECT                 MESSAGE
+3m          Warning   Failed           pod/api-5b7c9-d4e2f    Failed to pull image "registry.local/api:v9.9": manifest for registry.local/api:v9.9 not found: manifest unknown: manifest unknown
+2m          Warning   Failed           pod/worker-2a8-f1c3    Failed to pull image "registry.local/worker:latest": ErrImagePull: not found
+
+Name:             api-5b7c9-d4e2f
+Namespace:        default
+Status:           Pending
+Containers:
+  api:
+    State:          Waiting
+      Reason:       ImagePullBackOff
+Events:
+  Type     Reason   Age                From               Message
+  ----     ------   ----               ----               -------
+  Warning  Failed   3m (x4 over 5m)    kubelet            Failed to pull image "registry.local/api:v9.9": manifest unknown

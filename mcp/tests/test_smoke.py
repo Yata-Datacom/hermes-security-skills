@@ -72,9 +72,10 @@ async def run() -> None:
                                           "run_script", "search"], str(tools))
 
             reg = json.loads(text_of(await s.call_tool("list_skills", {})))
-            check("3 skills discovered", reg["count"] == 3, str(reg.get("count")))
+            check("4 skills discovered", reg["count"] == 4, str(reg.get("count")))
             names = [x["skill"] for x in reg["skills"]]
-            check("skills are the repo ones", names == ["ip-ban-enforcement", "linux-threat-hunter",
+            check("skills are the repo ones", names == ["ip-ban-enforcement", "k8s-triage",
+                                                        "linux-threat-hunter",
                                                         "softether-c2-detection"], str(names))
 
             skill_md = text_of(await s.call_tool("get_skill", {"skill": "softether-c2-detection"}))
